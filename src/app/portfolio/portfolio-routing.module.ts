@@ -6,6 +6,8 @@ import { ContactPage } from './contact/contact.page';
 import { HomePage } from './home/home.page';
 import { ProjectsPage } from './projects/projects.page';
 import { PortfolioComponent } from './portfolio.component';
+import { NotFoundPage } from './not-found/not-found.page';
+import { ABOUT_SEO, BLOG_SEO, CONTACT_SEO, HOME_SEO, NOT_FOUND_SEO } from 'src/app/shared/data/seo';
 import { SingleProjectComponent } from './projects/single-project/single-project.component';
 
 const routes: Routes = [
@@ -15,11 +17,13 @@ const routes: Routes = [
     children: [
       {
         path: '',
-        component: HomePage
+        component: HomePage,
+        data: { seo: HOME_SEO }
       },
       {
         path: 'about',
-        component: AboutPage
+        component: AboutPage,
+        data: { seo: ABOUT_SEO }
       },
       {
         path: 'projects',
@@ -35,11 +39,18 @@ const routes: Routes = [
       },
       {
         path: 'blog',
-        component: BlogPage
+        component: BlogPage,
+        data: { seo: BLOG_SEO }
       },
       {
         path: 'contact',
-        component: ContactPage
+        component: ContactPage,
+        data: { seo: CONTACT_SEO }
+      },
+      {
+        path: '**',
+        component: NotFoundPage,
+        data: { seo: NOT_FOUND_SEO }
       },
     ]
   },

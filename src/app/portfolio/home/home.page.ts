@@ -4,6 +4,7 @@ import { ArticlesService } from 'src/app/core/services/articles.service';
 import { ProjectsService } from 'src/app/core/services/projects.service';
 import { ServicesService } from 'src/app/core/services/services.service';
 import { Project } from 'src/app/shared/models/project.model';
+import { withDescription } from 'src/app/shared/utils/project';
 import { Service } from 'src/app/shared/models/service.model';
 
 @Component({
@@ -52,7 +53,7 @@ export class HomePage implements OnInit {
     this.projectsService.getAll()
       .subscribe({
         next: (projects: Project[]) => {
-          this.projects = projects.slice(0, 4);
+          this.projects = projects.slice(0, 4).map(withDescription);
           this.areProjectsLoading = false;
         },
         error: (_error) => {

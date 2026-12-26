@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main   # or whichever branch triggers deployment
+  schedule:
+    - cron: '0 2 * * *'   # nightly, so that changes made in the admin reach the prerendered pages
+  workflow_dispatch:   # adds a "Run workflow" button, to publish admin changes right away
 
 jobs:
   deploy:

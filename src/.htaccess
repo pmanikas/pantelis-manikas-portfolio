@@ -1,12 +1,29 @@
+# Unknown URLs get a real 404 status
+ErrorDocument 404 /404/index.html
+
+# Serve /about directly instead of redirecting it to /about/
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>
+Options -Indexes
+
 RewriteEngine on
 
-# Don't rewrite files or directories
-RewriteCond %{REQUEST_FILENAME} -f [OR]
-RewriteCond %{REQUEST_FILENAME} -d
+# One address for the site: www redirects to the main domain
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://pantelismanikas.com%{REQUEST_URI} [R=301,L]
+
+# Don't rewrite files
+RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule ^ - [L]
 
-# Rewrite everything else to index.html to allow HTML5 state links
-RewriteRule ^ index.html [L]
+# Prerendered pages
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.+?)/?$ $1/index.html [L]
+
+# Pages that only render in the browser: the admin, and projects added since the last build
+RewriteRule ^(admin|auth)(/|$) app-shell.html [L]
+RewriteRule ^projects/. app-shell.html [L]
 
 # Cache
 <IfModule mod_expires.c>
@@ -15,11 +32,13 @@ RewriteRule ^ index.html [L]
   ExpiresByType image/jpg "access plus 1 month"
   ExpiresByType image/jpeg "access plus 1 month"
   ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
   ExpiresByType text/css "access plus 1 month"
   ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType text/javascript "access plus 1 month"
 </IfModule>
 
 # Gzip
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/x-javascript application/x-httpd-php
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript application/x-javascript application/x-httpd-php
 </IfModule>

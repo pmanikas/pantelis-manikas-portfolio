@@ -1,7 +1,7 @@
 <div class="projects">
     <div class="project-types" *ngIf="shouldFilterByType">
         <div>
-            <a [routerLink]="['/projects', '']">
+            <a [routerLink]="['/projects']">
                 <app-button (click)="onTypeSelect('')"
                 [theme]="selectedType === '' ? 'primary' : 'primary--inverted'"><span class="type-text">all</span></app-button>
             </a>

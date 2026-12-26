@@ -9,9 +9,17 @@
                     <li><h1 class="title">{{ project.title }}</h1></li>
                 </ul>
             </div>
-            <p class="text--content" *ngIf="project.description && project.description !== '\<p>\</p>'">{{ project.description }}</p>
+            <div class="container" *ngIf="project.description">
+                <div class="text--content description" [innerHTML]="project.description"></div>
+            </div>
             <div class="flex-center" *ngIf="project.iframeUrl">
                 <iframe class="iframe" allow="microphone" [src]="project.iframeUrl | safe" frameborder="0" allowfullscreen></iframe>
+            </div>
+            <div class="container" *ngIf="!project.iframeUrl && project.url">
+                <a class="preview" [href]="project.url" target="_blank" rel="noopener">
+                    <app-image-resource [src]="project.image" [alt]="project.title" [width]="'640'" [height]="'400'"></app-image-resource>
+                    <app-button size="medium" theme="primary">Visit website</app-button>
+                </a>
             </div>
         </div>
         <div *ngIf="!isLoading && !project" class="not-found">

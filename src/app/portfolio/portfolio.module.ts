@@ -20,6 +20,7 @@ import { ServicesComponent } from './components/services/services.component';
 import { SocialMediaComponent } from './components/social-media/social-media.component';
 import { EmailSubscriptionComponent } from './components/email-subscription/email-subscription.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { NotFoundPage } from './not-found/not-found.page';
 import { HeroComponent } from './components/hero/hero.component';
 import { SingleProjectComponent } from './projects/single-project/single-project.component';
 
@@ -49,7 +50,8 @@ import { SingleProjectComponent } from './projects/single-project/single-project
     ServicesComponent,
     SocialMediaComponent,
     EmailSubscriptionComponent,
-    HeroComponent
+    HeroComponent,
+    NotFoundPage
   ],
 })
 export class PortfolioModule { }

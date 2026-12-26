@@ -5,6 +5,7 @@ Welcome to my personal portfolio project, built with Angular. This app showcases
 ## Table of Contents
 - [Features](#features)
 - [Technologies Used](#technologies-used)
+- [Prerendering and SEO](#prerendering-and-seo)
 - [Deployment](#deployment)
 - [Development Workflow](#development-workflow)
 - [Instructions](#instructions)
@@ -24,6 +25,17 @@ Welcome to my personal portfolio project, built with Angular. This app showcases
 - **Deployment**: GitHub Actions and GitHub Pages
 - **Version Control**: Git
 - **CI/CD**: Automated pipelines configured with GitHub Actions
+
+## Prerendering and SEO
+`npm run build` renders every public page to static HTML, so search engines and link previews get full content:
+
+1. `scripts/generate-routes.mjs` loads the projects from the API and writes the list of pages and the sitemap.
+2. `ng build` prerenders those pages.
+3. `scripts/finalize-build.mjs` checks the result, and stops the build if a page has no content.
+
+Changes made in the admin reach the static pages on the next build. That runs nightly, on every push to `main`, or when you press **Run workflow** on the deploy workflow in GitHub Actions.
+
+Page titles and descriptions are in `src/app/shared/data/seo.ts` and `project-types.ts`. Projects without a description in the admin use the text in `project-descriptions.ts`.
 
 ## Deployment
 This project leverages GitHub Actions to automate the deployment process, ensuring that updates are seamlessly pushed to production.

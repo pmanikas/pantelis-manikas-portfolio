@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
 
 const PREFIX = 'PM-';
 
@@ -8,9 +9,12 @@ const PREFIX = 'PM-';
 
 export class LocalStorageService {
 
-  constructor() {}
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
 
   public get(key: any): any {
+    // There is no storage while prerendering
+    if (!isPlatformBrowser(this.platformId)) return '';
+
     const item: any = localStorage.getItem(`${PREFIX}${key}`);
     return  item ? JSON.parse(item) : '';
   };
