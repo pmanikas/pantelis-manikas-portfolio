@@ -1,4 +1,6 @@
 import { Component, Input } from '@angular/core';
+import { AnimationsService } from 'src/app/core/services/animations.service';
+import { projectImage } from 'src/app/shared/utils/project-image';
 
 @Component({
     selector: 'app-image-resource',
@@ -16,9 +18,15 @@ export class ImageResourceComponent {
 
     public showImage: boolean = false;
 
-    constructor() { }
+    constructor(private animationsService: AnimationsService) { }
+
+    public get currentSrc(): string {
+        const { still, animated } = projectImage(this.src);
+        return animated && this.showImage && this.animationsService.isPlaying() ? animated : still;
+    }
 
     public displayImage(): void {
         this.showImage = true;
+        if (projectImage(this.src).animated) this.animationsService.start();
     }
 }

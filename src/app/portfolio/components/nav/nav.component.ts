@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
@@ -7,6 +7,8 @@ import { Router } from '@angular/router';
   styleUrls: ['./nav.component.scss'],
 })
 export class NavComponent {
+
+  @ViewChild('toggle') private toggleButton?: ElementRef<HTMLButtonElement>;
 
   isNavOpen: boolean = false;
 
@@ -18,7 +20,8 @@ export class NavComponent {
     this.isNavOpen = !this.isNavOpen;
   }
 
-  public closeNav(): void {
+  public closeNav(returnFocus: boolean = false): void {
+    if (returnFocus && this.isNavOpen) this.toggleButton?.nativeElement.focus();
     this.isNavOpen = false;
   }
 }

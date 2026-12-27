@@ -7,11 +7,9 @@
         Planning a website or a web app, or need advice on software architecture?
         <a [routerLink]="['/contact']"><strong>Tell me about it</strong></a>. My calendar fills up quickly, so the sooner you write, the sooner we can start.
       </p>
-      <a href="mailto:hello@pantelismanikas.com">
-        <app-button class="footer__button" size="large" theme="primary">
-          {{ 'hello@pantelismanikas.com' }}
-        </app-button>
-      </a>
+      <app-button class="footer__button" size="large" theme="primary" href="mailto:hello@pantelismanikas.com">
+        {{ 'hello@pantelismanikas.com' }}
+      </app-button>
       <br>
       <app-social-media class="footer__social"></app-social-media>
       <app-credits class="footer__credits"></app-credits>

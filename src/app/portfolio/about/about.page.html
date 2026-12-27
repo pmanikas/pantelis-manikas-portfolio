@@ -21,9 +21,9 @@
       <h2>Retro games and one very good boy</h2>
       <p>When I'm not working, I collect retro consoles, <a [routerLink]="['/blog']">write about video games</a> and <a [routerLink]="['/projects', 'videogames']">rebuild the classics</a> for the browser.</p>
       <p>I'm also the proud father of an awesome doggo called Kyuubi. Warning! If you're sensitive or allergic to cuteness, please don't <strong>click</strong> the image below.</p>
-      <div (click)="isVisible = true" class="about-image-container">
+      <button type="button" (click)="isVisible = true" class="about-image-container" [attr.aria-label]="isVisible ? null : 'Show the photo of Kyuubi'">
         <app-image-resource [class.is-visible]="isVisible" class="about-image" src="/assets/images/kyuubi-male-half-breed-cute-maltese-puppy.jpg" alt="Kyuubi, a Maltese mix puppy" [width]="'600'" [height]="'800'"></app-image-resource>
-      </div>
+      </button>
     </div>
   </div>
 </section>

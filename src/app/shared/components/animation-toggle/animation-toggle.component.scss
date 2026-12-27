@@ -1,0 +1,12 @@
+@use './../../../../styles/abstracts' as *;
+
+.toggle {
+  display: block;
+  margin: 0 0 $s-m auto;
+  padding: $s-xs $s-s;
+  font-size: 0.7rem;
+  color: $c-primary;
+  background: transparent;
+  border: 1px solid $c-primary;
+  border-radius: var(--base-border-radius);
+}

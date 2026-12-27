@@ -2,9 +2,7 @@
   <div class="hero__details">
     <h1 class="hero__header">Pantelis Manikas <span class="hero__role">Software Consultant &amp; Front End Developer</span></h1>
     <p class="hero__description" [innerHtml]="about"></p>
-    <a [routerLink]="['/contact']">
-      <app-button size="medium" theme="primary">Start a conversation</app-button>
-    </a>
+    <app-button class="hero__button" size="medium" theme="primary" link="/contact">Start a conversation</app-button>
   </div>
   <div class="hero__collage">
     <div class="hero__image__container">

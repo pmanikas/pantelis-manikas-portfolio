@@ -3,6 +3,8 @@
 # compiled output
 /dist
 /.prerender
+/src/assets/projects
+/src/app/shared/data/project-images.generated.ts
 /tmp
 /out-tsc
 # Only exists if Bazel was run

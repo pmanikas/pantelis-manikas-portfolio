@@ -3,10 +3,12 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
+    "images": "node scripts/optimize-images.mjs",
+    "prestart": "npm run images",
     "start": "NODE_OPTIONS=--openssl-legacy-provider ng serve --configuration=development -o",
     "ci:build": "npm run build",
-    "build": "node scripts/generate-routes.mjs && ng build --configuration=production && node scripts/finalize-build.mjs",
-    "build:dev": "ng build --configuration=development",
+    "build": "npm run images && node scripts/generate-routes.mjs && ng build --configuration=production && node scripts/finalize-build.mjs",
+    "build:dev": "npm run images && ng build --configuration=development",
     "lint": "ng lint"
   },
   "private": true,
@@ -37,6 +39,7 @@
     "@angular/cli": "^18.2.12",
     "@angular/compiler-cli": "^18.2.12",
     "@types/node": "^12.20.37",
+    "sharp": "^0.35.6",
     "ts-node": "~8.3.0",
     "typescript": "^5.4.5"
   }

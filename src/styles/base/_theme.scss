@@ -19,6 +19,64 @@ html {
   scroll-behavior: smooth;
 }
 
+:focus-visible {
+  outline: 2px solid $c-primary;
+  outline-offset: 2px;
+}
+
+// The footer is black
+footer p a {
+  color: $c-primary-faded;
+}
+
+footer :focus-visible {
+  outline-color: $c-white;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: $s-xs;
+  left: $s-xs;
+  z-index: $z-modal;
+  padding: $s-s $s-m;
+  color: $c-white;
+  background: $c-primary;
+  border-radius: var(--base-border-radius);
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
 .container {
   width: 100%;
   padding: 0 $s-l;
@@ -53,7 +111,7 @@ hr {
 }
 
 .secondary {
-  color: $c-secondary;
+  color: $c-secondary-text;
 }
 
 .table {

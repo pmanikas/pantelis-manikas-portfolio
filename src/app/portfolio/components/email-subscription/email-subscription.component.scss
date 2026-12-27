@@ -34,7 +34,6 @@
         font-size: 0.8rem;
         background: transparent;
         border: none;
-        outline: none;
         &::placeholder {
             opacity: 0.5;
         }
@@ -46,8 +45,11 @@
         color: $c-white;
         font-size: 0.8rem;
         border: none;
-        outline: none;
         background: transparent;
+        &:focus-visible {
+            outline-color: $c-white;
+            outline-offset: -4px;
+        }
         &::before,
         &::after {
             @include fill;
@@ -61,7 +63,7 @@
         }
 
         &::after {
-            background: $c-primary-faded;
+            background: $c-info;
             opacity: 0;
             transition: opacity 0.3s ease;
         }
@@ -89,12 +91,12 @@
         flex-direction: column;
         align-items: center;
         p {
-            color: $c-radical-red;
+            color: $c-secondary-text;
         }
     }
 
     &__invalid {
         font-size: 0.6rem;
-        color: $c-radical-red;
+        color: $c-secondary-text;
     }
 }

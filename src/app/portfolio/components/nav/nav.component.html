@@ -1,5 +1,11 @@
-<nav class="nav">
-    <ul class="nav__list" [ngClass]="[isNavOpen ? 'nav__list--active' : '']">
+<nav class="nav" aria-label="Main" (keydown.escape)="closeNav(true)">
+    <button #toggle type="button" class="nav__button" [ngClass]="[isNavOpen ? 'nav__button--active' : '']"
+        aria-label="Menu" aria-controls="main-menu" [attr.aria-expanded]="isNavOpen" (click)="toggleNav()">
+        <span class="nav__button__inner"></span>
+        <span class="nav__button__inner"></span>
+        <span class="nav__button__inner"></span>
+    </button>
+    <ul id="main-menu" class="nav__list" [ngClass]="[isNavOpen ? 'nav__list--active' : '']">
         <li class="nav__item">
             <a class="nav__link" [routerLink]="['/about']">About</a>
         </li>
@@ -13,9 +19,4 @@
             <a class="nav__link" [routerLink]="['/contact']">Contact</a>
         </li>
     </ul>
-    <div class="nav__button" [ngClass]="[isNavOpen ? 'nav__button--active' : '']" (click)="toggleNav()">
-        <span class="nav__button__inner"></span>
-        <span class="nav__button__inner"></span>
-        <span class="nav__button__inner"></span>
-    </div>
 </nav>

@@ -8,16 +8,15 @@
     <p *ngIf="intro">{{ intro }}</p>
     </div>
     <div *ngIf="!isLoading && projects.length">
-      <app-projects [projects]="projects" [shouldFilterByType]="true" [selectedType]="selectedType" (updateType)="updateType($event)"></app-projects>
+      <h2 class="visually-hidden">Projects</h2>
+      <app-projects [projects]="projects" [shouldFilterByType]="true" [selectedType]="selectedType"></app-projects>
     </div>
     <app-loader *ngIf="isLoading"></app-loader>
     <div class="flex-center">
-        <a href="https://github.com/pmanikas" target="_blank" class="text--center projects__button">
-          <app-button theme="black" size="large">
-            Visit my GitHub &nbsp;
-            <fa-icon [icon]="faGithub" class="social__icon"></fa-icon>
-          </app-button>
-        </a>
+        <app-button class="text--center projects__button" theme="black" size="large" href="https://github.com/pmanikas" target="_blank">
+          Visit my GitHub &nbsp;
+          <fa-icon [icon]="faGithub" class="social__icon"></fa-icon>
+        </app-button>
     </div>
   </div>
 </section>

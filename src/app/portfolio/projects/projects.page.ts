@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
 import { ProjectsService } from 'src/app/core/services/projects.service';
 import { SeoService } from 'src/app/core/services/seo.service';
@@ -29,7 +29,6 @@ export class ProjectsPage implements OnInit {
 
     constructor(
         private projectsService: ProjectsService,
-        private router: Router,
         private activeRoute: ActivatedRoute,
         private seoService: SeoService
     ) {
@@ -66,9 +65,5 @@ export class ProjectsPage implements OnInit {
             && !this.projects.some(project => project.type === this.selectedType);
 
         this.seoService.update({ ...seo, noIndex: isUnknownType });
-    }
-
-    public updateType(type: string): void {
-        this.router.navigate(['projects', type]);
     }
 }

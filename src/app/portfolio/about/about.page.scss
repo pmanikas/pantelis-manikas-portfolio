@@ -2,6 +2,10 @@
 
 
 .about-image-container {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: transparent;
   border: 1px solid $c-primary;
 }
 

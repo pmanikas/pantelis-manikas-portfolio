@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ButtonComponent } from './components/button/button.component';
 import { CardComponent } from './components/card/card.component';
+import { AnimationToggleComponent } from './components/animation-toggle/animation-toggle.component';
 import { ImageResourceComponent } from './components/image-resource/image-resource.component';
 import { LoaderComponent } from './components/loader/loader.component';
 import { DeferLoadDirective } from './directives/defer-load.directive';
@@ -26,6 +27,7 @@ import { SafePipe } from './pipes/safe.pipe';
     DeferLoadDirective,
     ClickOutsideDirective,
     ButtonComponent,
+    AnimationToggleComponent,
     ImageResourceComponent,
     CardComponent,
     LoaderComponent,
@@ -41,6 +43,7 @@ import { SafePipe } from './pipes/safe.pipe';
     DeferLoadDirective,
     ClickOutsideDirective,
     ButtonComponent,
+    AnimationToggleComponent,
     ImageResourceComponent,
     CardComponent,
     LoaderComponent,

@@ -28,6 +28,10 @@ $image-size: 300px;
         font-weight: 100;
     }
 
+    &__button {
+        display: inline-block;
+    }
+
     &__collage {
         display: flex;
         justify-content: center;

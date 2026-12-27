@@ -1,20 +1,15 @@
 <div class="projects">
     <div class="project-types" *ngIf="shouldFilterByType">
         <div>
-            <a [routerLink]="['/projects']">
-                <app-button (click)="onTypeSelect('')"
+            <app-button link="/projects" [current]="selectedType === ''"
                 [theme]="selectedType === '' ? 'primary' : 'primary--inverted'"><span class="type-text">all</span></app-button>
-            </a>
         </div>
         <div *ngFor="let type of types">
-            <a [routerLink]="['/projects', type]">
-                <app-button [theme]="type === selectedType ? 'primary' : 'primary--inverted'"
-                >
-                <span class="type-text">{{ type }}</span>
-            </app-button>
-        </a>
+            <app-button [link]="['/projects', type]" [current]="type === selectedType"
+                [theme]="type === selectedType ? 'primary' : 'primary--inverted'"><span class="type-text">{{ type }}</span></app-button>
         </div>
     </div>
+    <app-animation-toggle [images]="images"></app-animation-toggle>
     <div class="projects__grid">
         <div *ngFor="let project of filteredProjects" class="projects__item">
             <a *ngIf="project.description || project.iframeUrl" [routerLink]="['/projects', project.type, slug(project)]">

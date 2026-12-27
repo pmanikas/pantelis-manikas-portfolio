@@ -15,12 +15,8 @@
                 </p>
             </div>
             <div class="services__buttons">
-                <a href="https://form.typeform.com/to/ilyOOjYU">
-                    <app-button class="services__button" size="medium" theme="primary">Start a project</app-button>
-                </a>
-                <a href="https://form.typeform.com/to/mmeru3BU">
-                    <app-button class="services__button" size="medium" theme="primary-inverted">Book a 15-min call</app-button>
-                </a>
+                <app-button class="services__button" size="medium" theme="primary" href="https://form.typeform.com/to/ilyOOjYU">Start a project</app-button>
+                <app-button class="services__button" size="medium" theme="primary-inverted" href="https://form.typeform.com/to/mmeru3BU">Book a 15-min call</app-button>
             </div>
         </div>
         <app-services *ngIf="!areServicesLoading && services.length" [services]="services"></app-services>

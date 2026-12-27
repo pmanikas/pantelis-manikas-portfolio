@@ -34,6 +34,7 @@ $c-info: $c-endeavour-blue;
 
 // Elements
 $c-faded-text: transparentize($c-black, 0.2);
+$c-secondary-text: #D91A4A; // the secondary color, dark enough to read on white
 
 // Gradients
 $c-gradient: linear-gradient(90deg, $c-primary, $c-secondary);

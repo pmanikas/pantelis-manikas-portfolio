@@ -13,13 +13,14 @@
                 <div class="text--content description" [innerHTML]="project.description"></div>
             </div>
             <div class="flex-center" *ngIf="project.iframeUrl">
-                <iframe class="iframe" allow="microphone; gamepad" [src]="project.iframeUrl | safe" frameborder="0" allowfullscreen></iframe>
+                <iframe class="iframe" [title]="project.title" allow="microphone; gamepad" [src]="project.iframeUrl | safe" frameborder="0" allowfullscreen></iframe>
             </div>
             <div class="container" *ngIf="!project.iframeUrl && project.url">
-                <a class="preview" [href]="project.url" target="_blank" rel="noopener">
+                <app-animation-toggle [images]="[project.image]"></app-animation-toggle>
+                <div class="preview">
                     <app-image-resource [src]="project.image" [alt]="project.title" [width]="'640'" [height]="'400'"></app-image-resource>
-                    <app-button size="medium" theme="primary">Visit website</app-button>
-                </a>
+                    <app-button size="medium" theme="primary" [href]="project.url" target="_blank">Visit website</app-button>
+                </div>
             </div>
             <div class="container text-left" *ngIf="guide">
                 <div class="text--content guide">

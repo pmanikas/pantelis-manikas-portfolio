@@ -1,13 +1,13 @@
-<a *ngIf="link" [routerLink]="link">
-    <ng-container [ngTemplateOutlet]="inner"></ng-container>
+<a *ngIf="link" [routerLink]="link" [attr.aria-current]="current ? 'page' : null" class="button" [ngClass]="[theme, size]">
+    <ng-container [ngTemplateOutlet]="content"></ng-container>
 </a>
 
-<span *ngIf="!link">
-    <ng-container [ngTemplateOutlet]="inner"></ng-container>
-</span>
+<a *ngIf="!link && href" [href]="href" [attr.target]="target || null" [attr.rel]="target ? 'noopener' : null" class="button" [ngClass]="[theme, size]">
+    <ng-container [ngTemplateOutlet]="content"></ng-container>
+</a>
 
-<ng-template #inner>
-    <button class="button" [class]="[theme, size]">
-        <ng-content></ng-content>
-    </button>
-</ng-template>
+<button *ngIf="!link && !href" class="button" [ngClass]="[theme, size]">
+    <ng-container [ngTemplateOutlet]="content"></ng-container>
+</button>
+
+<ng-template #content><ng-content></ng-content></ng-template>
