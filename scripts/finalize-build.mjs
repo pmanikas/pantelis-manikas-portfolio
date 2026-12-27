@@ -20,6 +20,9 @@ for (const { path, title } of pages) {
     if ((path === '/' || path.startsWith('/projects')) && !title && !html.includes('projects__item__title')) {
       problems.push(`${path}: lists no projects`);
     }
+    if ((path === '/' || path === '/blog') && !html.includes('articles__item__title')) {
+      problems.push(`${path}: lists no articles`);
+    }
     if (titles.has(pageTitle)) problems.push(`${path}: same title as ${titles.get(pageTitle)}`);
     titles.set(pageTitle, path);
   }

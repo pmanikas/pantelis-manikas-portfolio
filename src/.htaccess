@@ -25,6 +25,13 @@ RewriteRule ^(.+?)/?$ $1/index.html [L]
 RewriteRule ^(admin|auth)(/|$) app-shell.html [L]
 RewriteRule ^projects/. app-shell.html [L]
 
+# Pages: always check for a new version, so that a deploy shows up right away
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
 # Cache
 <IfModule mod_expires.c>
   ExpiresActive On
