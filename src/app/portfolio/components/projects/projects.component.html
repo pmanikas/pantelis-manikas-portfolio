@@ -17,7 +17,7 @@
     </div>
     <div class="projects__grid">
         <div *ngFor="let project of filteredProjects" class="projects__item">
-            <a *ngIf="project.description || project.iframeUrl" [routerLink]="['/projects', project.type, project._id]">
+            <a *ngIf="project.description || project.iframeUrl" [routerLink]="['/projects', project.type, slug(project)]">
                 <div class="projects__item__image__container">
                     <app-image-resource [src]="project.image" [alt]="project.title" [width]="'323'"
                         [height]="'323'"></app-image-resource>

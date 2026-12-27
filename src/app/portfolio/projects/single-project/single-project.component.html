@@ -5,7 +5,7 @@
             <div class="container">
                 <ul class="breadcrumbs text-left">
                     <li><a [routerLink]="['/projects']">Projects</a></li>
-                    <li *ngIf="project.type"><a [routerLink]="['/projects', project.type]" class="type-link">{{ project.type }}</a></li>
+                    <li *ngIf="project.type"><a [routerLink]="['/projects', project.type]" class="type-link">{{ typeLabel }}</a></li>
                     <li><h1 class="title">{{ project.title }}</h1></li>
                 </ul>
             </div>
@@ -13,13 +13,30 @@
                 <div class="text--content description" [innerHTML]="project.description"></div>
             </div>
             <div class="flex-center" *ngIf="project.iframeUrl">
-                <iframe class="iframe" allow="microphone" [src]="project.iframeUrl | safe" frameborder="0" allowfullscreen></iframe>
+                <iframe class="iframe" allow="microphone; gamepad" [src]="project.iframeUrl | safe" frameborder="0" allowfullscreen></iframe>
             </div>
             <div class="container" *ngIf="!project.iframeUrl && project.url">
                 <a class="preview" [href]="project.url" target="_blank" rel="noopener">
                     <app-image-resource [src]="project.image" [alt]="project.title" [width]="'640'" [height]="'400'"></app-image-resource>
                     <app-button size="medium" theme="primary">Visit website</app-button>
                 </a>
+            </div>
+            <div class="container text-left" *ngIf="guide">
+                <div class="text--content guide">
+                    <h2>{{ guide.heading }}</h2>
+                    <ol class="guide__steps">
+                        <li *ngFor="let step of guide.steps">{{ step }}</li>
+                    </ol>
+                    <h2>Common questions</h2>
+                    <div *ngFor="let item of guide.questions">
+                        <h3>{{ item.question }}</h3>
+                        <p>{{ item.answer }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="container text-left related" *ngIf="related.length">
+                <h2>More to try</h2>
+                <app-projects [projects]="related"></app-projects>
             </div>
         </div>
         <div *ngIf="!isLoading && !project" class="not-found">

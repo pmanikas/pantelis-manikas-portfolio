@@ -16,6 +16,16 @@ export interface SeoData {
   structuredData?: object;
 }
 
+export const breadcrumbs = (items: { name: string; path: string }[]): object => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(({ name, path }, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name,
+    item: `${SITE_URL}${path}`,
+  })),
+});
+
 @Injectable({
   providedIn: 'root'
 })

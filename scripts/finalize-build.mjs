@@ -1,9 +1,11 @@
-// Runs after `ng build`. Adds the sitemap and the app shell to the build, and fails if a page came out without
+// Runs after `ng build`. Adds the sitemap, the app shell and the redirects from
+// old project addresses to the build, and fails if a page came out without
 // its content (for example because the API went down halfway), so that it never gets deployed.
 import { copyFile, readFile, writeFile } from 'node:fs/promises';
 import { DIST_DIR, SITE_URL, WORK_DIR } from './config.mjs';
 
 const pages = JSON.parse(await readFile(`${WORK_DIR}/pages.json`, 'utf8'));
+const REDIRECTS_MARKER = '# {{project redirects}}';
 const titles = new Map();
 const problems = [];
 
@@ -34,11 +36,18 @@ const shell = notFoundPage
   .replace(/<title>.*?<\/title>/, '<title>Pantelis Manikas</title>');
 if (/Page not found<\/h1>|ng-state|noindex/.test(shell)) problems.push('app shell: still has content from the 404 page');
 
+// Project addresses used to end in the project's id
+const redirects = pages.filter(({ id }) => id && !pages.some(({ path }) => path.endsWith(`/${id}`)))
+  .map(({ id, path }) => `RewriteRule ^projects/[^/]+/${id}/?$ ${SITE_URL}${path} [R=301,L]`);
+const htaccess = await readFile(`${DIST_DIR}/.htaccess`, 'utf8');
+if (!htaccess.includes(REDIRECTS_MARKER)) problems.push(`.htaccess: has no "${REDIRECTS_MARKER}" line`);
+
 if (problems.length) {
   console.error(`The build has ${problems.length} problem(s):\n- ${problems.join('\n- ')}`);
   process.exit(1);
 }
 
 await writeFile(`${DIST_DIR}/app-shell.html`, shell);
+await writeFile(`${DIST_DIR}/.htaccess`, htaccess.replace(REDIRECTS_MARKER, redirects.join('\n')));
 await copyFile(`${WORK_DIR}/sitemap.xml`, `${DIST_DIR}/sitemap.xml`);
-console.log(`Checked ${pages.length} prerendered pages and added the sitemap and app shell`);
+console.log(`Checked ${pages.length} prerendered pages and added the sitemap, app shell and ${redirects.length} redirects`);

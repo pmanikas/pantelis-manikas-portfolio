@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { Project } from 'src/app/shared/models/project.model';
+import { projectSlug } from 'src/app/shared/utils/slug';
 
 @Component({
     selector: 'app-projects',
@@ -16,6 +17,8 @@ export class ProjectsComponent implements OnChanges {
 
     public filteredProjects: Project[] = [];
     public types: Set<string> = new Set();
+
+    public slug = projectSlug;
 
     constructor() { }
 

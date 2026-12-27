@@ -34,7 +34,7 @@ const routes: Routes = [
         component: ProjectsPage
       },
       {
-        path: 'projects/:category/:id',
+        path: 'projects/:category/:slug',
         component: SingleProjectComponent
       },
       {

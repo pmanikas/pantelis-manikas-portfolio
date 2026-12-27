@@ -32,6 +32,10 @@
     flex-direction: column;
     align-items: center;
     gap: $s-l;
+
+    app-image-resource {
+        max-width: 100%;
+    }
 }
 
 .title {
@@ -40,4 +44,23 @@
 
 .type-link {
     text-transform: capitalize;
+}
+
+.guide {
+    margin-top: $s-xxl;
+
+    &__steps {
+        margin-bottom: $s-xxl;
+        padding-left: $s-l;
+
+        li {
+            list-style: decimal;
+            margin-bottom: $s-s;
+        }
+    }
+}
+
+.related {
+    margin-top: $s-xxl;
+    margin-bottom: $s-xxl;
 }

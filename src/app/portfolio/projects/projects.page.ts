@@ -4,9 +4,14 @@ import { faGithub } from '@fortawesome/free-brands-svg-icons';
 import { ProjectsService } from 'src/app/core/services/projects.service';
 import { SeoService } from 'src/app/core/services/seo.service';
 import { Project } from 'src/app/shared/models/project.model';
-import { projectTypeSeo } from 'src/app/shared/data/project-types';
+import { projectTypeIntro, projectTypeSeo } from 'src/app/shared/data/project-types';
 import { PROJECTS_SEO } from 'src/app/shared/data/seo';
 import { withDescription } from 'src/app/shared/utils/project';
+
+const ALL_PROJECTS = {
+    heading: 'Web development projects',
+    intro: 'Streaming apps, websites, handy browser tools and a few arcade classics. Pick one and try it out, or check the code of my open source work on GitHub.',
+};
 
 @Component({
     selector: 'app-projects-page',
@@ -19,6 +24,8 @@ export class ProjectsPage implements OnInit {
     public faGithub: any = faGithub;
     public isLoading: boolean = true;
     public selectedType: string = '';
+    public heading: string = ALL_PROJECTS.heading;
+    public intro: string = ALL_PROJECTS.intro;
 
     constructor(
         private projectsService: ProjectsService,
@@ -28,6 +35,9 @@ export class ProjectsPage implements OnInit {
     ) {
         this.activeRoute.params.subscribe(params => {
             this.selectedType = params.category || '';
+            const { heading, intro } = this.selectedType ? projectTypeIntro(this.selectedType) : ALL_PROJECTS;
+            this.heading = heading;
+            this.intro = intro;
             this.updateSeo();
         });
     }

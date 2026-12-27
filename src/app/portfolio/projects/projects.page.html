@@ -4,8 +4,8 @@
       <div class="subtitle--m">
         Made to be used
       </div>
-      <h1>Web development projects</h1>
-    <p>Streaming apps, websites, handy browser tools and a few arcade classics. Pick one and try it out, or check the code of my open source work on GitHub.</p>
+      <h1>{{ heading }}</h1>
+    <p *ngIf="intro">{{ intro }}</p>
     </div>
     <div *ngIf="!isLoading && projects.length">
       <app-projects [projects]="projects" [shouldFilterByType]="true" [selectedType]="selectedType" (updateType)="updateType($event)"></app-projects>

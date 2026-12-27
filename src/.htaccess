@@ -13,6 +13,9 @@ RewriteEngine on
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://pantelismanikas.com%{REQUEST_URI} [R=301,L]
 
+# Old project addresses. The build replaces the next line (see scripts/finalize-build.mjs)
+# {{project redirects}}
+
 # Don't rewrite files
 RewriteCond %{REQUEST_FILENAME} -f
 RewriteRule ^ - [L]

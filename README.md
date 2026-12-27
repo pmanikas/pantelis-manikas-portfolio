@@ -37,6 +37,10 @@ Changes made in the admin reach the static pages on the next build. That runs ni
 
 Page titles and descriptions are in `src/app/shared/data/seo.ts` and `project-types.ts`. Projects without a description in the admin use the text in `project-descriptions.ts`.
 
+Project addresses come from the project's title, so renaming a project in the admin changes its address. The old addresses, which ended in the project's id, redirect to the new ones.
+
+Instructions and common questions for the free tools are in `project-guides.ts`, and the heading and intro of each category are in `project-types.ts`.
+
 Blog articles belong to gamemedium.com, so they are not in the static pages. They load in the browser.
 
 ## Deployment
