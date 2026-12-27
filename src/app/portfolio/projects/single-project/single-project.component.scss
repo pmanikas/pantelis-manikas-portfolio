@@ -19,13 +19,51 @@
 .demo {
     margin-top: $s-l;
 
-    &__label {
+    &__bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
         margin-bottom: $s-m;
+    }
+
+    &__label {
+        margin: 0;
         font-size: 0.8rem;
         letter-spacing: 1px;
         text-align: left;
         text-transform: uppercase;
         color: $c-faded-text;
+    }
+
+    &__fullscreen {
+        display: flex;
+        align-items: center;
+        gap: $s-s;
+        padding: $s-xs $s-s;
+        font-size: 0.7rem;
+        color: $c-primary;
+        background: transparent;
+        border: 1px solid $c-primary;
+        border-radius: var(--base-border-radius);
+    }
+}
+
+.demo:fullscreen {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: $s-m 0 0;
+    background: $c-white;
+
+    .demo__bar {
+        padding: 0 $s-l;
+    }
+
+    .iframe {
+        flex: 1;
+        min-height: 0;
+        max-height: none;
+        border-radius: 0;
     }
 }
 

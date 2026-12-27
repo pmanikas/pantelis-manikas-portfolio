@@ -9,9 +9,15 @@
                     <li><h1 class="title">{{ project.title }}</h1></li>
                 </ul>
             </div>
-            <div class="container demo" *ngIf="project.iframeUrl">
-                <p class="demo__label">Live demo</p>
-                <iframe class="iframe" [title]="project.title" allow="microphone; gamepad" [src]="project.iframeUrl | safe" frameborder="0" allowfullscreen></iframe>
+            <div #demo class="container demo" *ngIf="project.iframeUrl">
+                <div class="demo__bar">
+                    <p class="demo__label">Live demo</p>
+                    <button type="button" class="demo__fullscreen" (click)="toggleFullscreen(demo, frame, project.iframeUrl)">
+                        <app-icon [icon]="isFullscreen ? faCompress : faExpand" aria-hidden="true"></app-icon>
+                        {{ isFullscreen ? 'Exit full screen' : 'Full screen' }}
+                    </button>
+                </div>
+                <iframe #frame class="iframe" [title]="project.title" allow="microphone; gamepad" [src]="project.iframeUrl | safe" frameborder="0" allowfullscreen></iframe>
             </div>
             <div class="container" *ngIf="!project.iframeUrl && project.url">
                 <app-animation-toggle [images]="[project.image]"></app-animation-toggle>
