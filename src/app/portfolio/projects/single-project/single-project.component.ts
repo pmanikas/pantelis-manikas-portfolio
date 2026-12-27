@@ -1,6 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Params, Router } from '@angular/router';
+import { faCompress, faExpand } from '@fortawesome/free-solid-svg-icons';
 import { of, Subscription } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
 import { ProjectsService } from 'src/app/core/services/projects.service';
@@ -28,6 +29,9 @@ export class SingleProjectComponent implements OnInit, OnDestroy {
     /** Whether the description from the admin already has sections, which replace the guide's text. */
     public hasOwnGuide = false;
     public typeLabel = '';
+    public isFullscreen = false;
+    public faExpand = faExpand;
+    public faCompress = faCompress;
 
     constructor(
         private route: ActivatedRoute,
@@ -53,7 +57,18 @@ export class SingleProjectComponent implements OnInit, OnDestroy {
         });
     }
 
-    public openFullscreen(demo: HTMLIFrameElement, url: string): void {
+    /** Esc and the back gesture close full screen too, so the browser is asked instead of the button. */
+    @HostListener('document:fullscreenchange')
+    public onFullscreenChange(): void {
+        this.isFullscreen = !!document.fullscreenElement;
+    }
+
+    public toggleFullscreen(demo: HTMLElement, frame: HTMLIFrameElement, url: string): void {
+        if (this.isFullscreen) {
+            document.exitFullscreen();
+            return;
+        }
+
         // iPhones can't show a page element in full screen, so the demo opens in its own tab there
         if (!demo.requestFullscreen) {
             window.open(url, '_blank', 'noopener');
@@ -61,7 +76,7 @@ export class SingleProjectComponent implements OnInit, OnDestroy {
         }
 
         // Focus lets the games react to the keyboard straight away
-        demo.requestFullscreen().then(() => demo.focus()).catch(() => window.open(url, '_blank', 'noopener'));
+        demo.requestFullscreen().then(() => frame.focus()).catch(() => window.open(url, '_blank', 'noopener'));
     }
 
     private showProject(params: Params, projects: Project[] | null): void {

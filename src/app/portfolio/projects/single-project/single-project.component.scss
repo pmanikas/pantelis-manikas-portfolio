@@ -36,6 +36,9 @@
     }
 
     &__fullscreen {
+        display: flex;
+        align-items: center;
+        gap: $s-s;
         padding: $s-xs $s-s;
         font-size: 0.7rem;
         color: $c-primary;
@@ -45,16 +48,31 @@
     }
 }
 
+.demo:fullscreen {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: $s-m 0 0;
+    background: $c-white;
+
+    .demo__bar {
+        padding: 0 $s-l;
+    }
+
+    .iframe {
+        flex: 1;
+        min-height: 0;
+        max-height: none;
+        border-radius: 0;
+    }
+}
+
 .iframe {
     display: block;
     width: 100%;
     height: 700px;
     max-height: 80vh;
     border-radius: 8px;
-
-    &:fullscreen {
-        border-radius: 0;
-    }
 }
 
 // The text comes from the admin's editor as HTML, so its elements carry no component styles
