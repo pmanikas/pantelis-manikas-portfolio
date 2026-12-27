@@ -35,7 +35,7 @@ Welcome to my personal portfolio project, built with Angular. This app showcases
 
 Changes made in the admin reach the static pages on the next build. That runs nightly, on every push to `main`, or when you press **Run workflow** on the deploy workflow in GitHub Actions.
 
-Page titles and descriptions are in `src/app/shared/data/seo.ts` and `project-types.ts`. Projects without a description in the admin use the text in `project-descriptions.ts`.
+Page titles and descriptions are in `src/app/shared/data/seo.ts` and `project-types.ts`. Project descriptions are edited in the admin.
 
 Project addresses come from the project's title, so renaming a project in the admin changes its address. The old addresses, which ended in the project's id, redirect to the new ones.
 

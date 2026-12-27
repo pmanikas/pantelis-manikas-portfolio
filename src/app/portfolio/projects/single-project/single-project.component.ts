@@ -8,7 +8,7 @@ import { breadcrumbs, SeoService, SITE_NAME, SITE_URL } from 'src/app/core/servi
 import { NOT_FOUND_SEO } from 'src/app/shared/data/seo';
 import PROJECT_GUIDES, { ProjectGuide } from 'src/app/shared/data/project-guides';
 import { projectTypeLabel } from 'src/app/shared/data/project-types';
-import { toMetaDescription, withDescription } from 'src/app/shared/utils/project';
+import { toMetaDescription } from 'src/app/shared/utils/project';
 import { projectSlug } from 'src/app/shared/utils/slug';
 import { Project } from 'src/app/shared/models/project.model';
 
@@ -68,20 +68,19 @@ export class SingleProjectComponent implements OnInit, OnDestroy {
             return;
         }
 
-        this.project = withDescription(project);
+        this.project = project;
         this.guide = PROJECT_GUIDES[project._id || ''] || null;
         this.typeLabel = projectTypeLabel(project.type);
         this.related = projects
             .filter(item => inCategory(item) && item._id !== project._id)
-            .slice(0, MAX_RELATED)
-            .map(withDescription);
+            .slice(0, MAX_RELATED);
         this.updateSeo(this.project);
     }
 
     private updateSeo(project: Project): void {
         const typePath = `/projects/${encodeURIComponent(project.type)}`;
         const path = `${typePath}/${projectSlug(project)}`;
-        const description = toMetaDescription(project.description)
+        const description = toMetaDescription(project.description || '')
             || `${project.title}, a project by front end developer ${SITE_NAME}.`;
 
         this.seoService.update({
