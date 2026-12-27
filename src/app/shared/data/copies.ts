@@ -1,5 +1,5 @@
 const HERO: string = `
-I build fast, reliable web apps, and I help companies make smarter decisions about theirs. Right now I'm a Software Consultant at <a href="https://pobuca.com" target="_blank" class="accent"><strong>Pobuca</strong></a>, a Senior Software Engineer at <a href="https://frisky.fm" target="_blank" class="secondary"><strong>FRISKY Radio</strong></a> and the Founder of <a href="https://demechtech.com" target="_blank" class="accent"><strong>Demech Tech</strong></a>, a web development and digital marketing studio in Thessaloniki, Greece.
+I build fast, reliable web apps, and I help companies make smarter decisions about theirs. Right now I'm a Software Consultant at <a href="https://pobuca.com" target="_blank" class="accent"><strong>Pobuca</strong></a>, a Senior Software Engineer at <a href="https://frisky.fm" target="_blank" class="secondary"><strong>FRISKY Radio</strong></a> and the Co-Founder of <a href="https://demechtech.com" target="_blank" class="accent"><strong>Demech Tech</strong></a>, a web development and digital marketing studio in Thessaloniki, Greece.
 `
 
 interface Role {
@@ -11,10 +11,10 @@ interface Role {
 
 const ROLES: Role[] = [
     {
-        title: 'Founder',
+        title: 'Co-Founder',
         company: 'Demech Tech',
         url: 'https://demechtech.com',
-        description: 'I started Demech Tech in 2021 to give businesses one team instead of three agencies. From Thessaloniki, we build websites, online shops and custom web apps, then help people find them through SEO, Google Ads and content.',
+        description: 'I co-founded Demech Tech in 2021 to give businesses one team instead of three agencies. From Thessaloniki, we build websites, online shops and custom web apps, then help people find them through SEO, Google Ads and content.',
     },
     {
         title: 'Software Consultant',

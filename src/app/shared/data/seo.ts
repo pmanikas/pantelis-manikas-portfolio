@@ -42,7 +42,7 @@ export const HOME_SEO: SeoData = {
 
 export const ABOUT_SEO: SeoData = {
   title: `About ${SITE_NAME} | Front End Developer in Greece`,
-  description: 'Meet Pantelis Manikas, founder of Demech Tech, software consultant at Pobuca and senior software engineer at FRISKY Radio.',
+  description: 'Meet Pantelis Manikas, co-founder of Demech Tech, software consultant at Pobuca and senior software engineer at FRISKY Radio.',
   path: '/about',
   structuredData: {
     '@context': 'https://schema.org',
