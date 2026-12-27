@@ -37,7 +37,7 @@ Changes made in the admin reach the static pages on the next build. That runs ni
 
 Page titles and descriptions are in `src/app/shared/data/seo.ts` and `project-types.ts`. Projects without a description in the admin use the text in `project-descriptions.ts`.
 
-The blog API blocks the build server, so the static pages list the articles in `articles-snapshot.ts`. Visitors get the current list from the API.
+Blog articles belong to gamemedium.com, so they are not in the static pages. They load in the browser.
 
 ## Deployment
 This project leverages GitHub Actions to automate the deployment process, ensuring that updates are seamlessly pushed to production.
