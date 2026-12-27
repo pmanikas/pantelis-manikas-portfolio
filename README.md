@@ -54,7 +54,7 @@ Google Analytics needs the visitor's consent, so nothing is requested from Googl
 
 - The measurement ID is `GA_MEASUREMENT_ID` in `src/environments/environment.prod.ts`. While it is empty, there is no tracking and no banner.
 - Page views come from Google's enhanced measurement, so keep "Page changes based on browser history events" on in the data stream's settings.
-- Add `appTrackClick="event_name"` to a link to count its clicks. `start_project_click` and `book_call_click` exist already.
+- Add `appTrackClick="event_name"` to a link to count its clicks. `start_project_click`, `book_call_click` and `email_click` exist already, and `newsletter_signup` is sent after a successful sign-up. Google records clicks on links to other sites by itself, as `click`.
 - When you add a service that receives visitor data, update the privacy policy in `src/app/portfolio/privacy/privacy.page.html`.
 
 ## Deployment

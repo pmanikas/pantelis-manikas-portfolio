@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { faSpinner } from '@fortawesome/free-solid-svg-icons';
+import { AnalyticsService } from 'src/app/core/services/analytics.service';
 import { EmailsService } from 'src/app/core/services/emails.service';
 
 @Component({
@@ -24,6 +25,7 @@ export class EmailSubscriptionComponent {
   constructor(
     private formBuilder: UntypedFormBuilder,
     private emailsService: EmailsService,
+    private analyticsService: AnalyticsService,
   ) { }
 
   private submitEmail(): void {
@@ -35,10 +37,11 @@ export class EmailSubscriptionComponent {
           this.errorHandler(response.msg.replace(/<[^>]*>(?<content>[^<]*)<\/.>/ig, ''));
         }else{
           this.success = true;
+          this.analyticsService.trackEvent('newsletter_signup');
           this.submitted = false;
         }
-      }, error => {
-        this.errorHandler(error);
+      }, _error => {
+        this.errorHandler(''); // shows the general message
         this.isSending = false;
 			});
   }

@@ -5,7 +5,7 @@ import { map } from 'rxjs/operators';
 import { EmailSubscription, MailchimpResponse } from 'src/app/shared/models/email.model';
 
 const EMAIL_SUBSCRIBE_URL: string =
-  'https://pantelismanikas.us1.list-manage.com/subscribe/post-json?u=6ae4ca11097c79924ce1a2b9a&amp;id=c67ad0460e';
+  'https://pantelismanikas.us1.list-manage.com/subscribe/post-json?u=6ae4ca11097c79924ce1a2b9a&id=c67ad0460e';
 
 @Injectable({
   providedIn: 'root',
