@@ -10,8 +10,11 @@
                 </ul>
             </div>
             <div class="container demo" *ngIf="project.iframeUrl">
-                <p class="demo__label">Live demo</p>
-                <iframe class="iframe" [title]="project.title" allow="microphone; gamepad" [src]="project.iframeUrl | safe" frameborder="0" allowfullscreen></iframe>
+                <div class="demo__bar">
+                    <p class="demo__label">Live demo</p>
+                    <button type="button" class="demo__fullscreen" (click)="openFullscreen(demo, project.iframeUrl)">Full screen</button>
+                </div>
+                <iframe #demo class="iframe" [title]="project.title" allow="microphone; gamepad" [src]="project.iframeUrl | safe" frameborder="0" allowfullscreen></iframe>
             </div>
             <div class="container" *ngIf="!project.iframeUrl && project.url">
                 <app-animation-toggle [images]="[project.image]"></app-animation-toggle>

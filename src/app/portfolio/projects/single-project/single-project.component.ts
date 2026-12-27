@@ -53,6 +53,17 @@ export class SingleProjectComponent implements OnInit, OnDestroy {
         });
     }
 
+    public openFullscreen(demo: HTMLIFrameElement, url: string): void {
+        // iPhones can't show a page element in full screen, so the demo opens in its own tab there
+        if (!demo.requestFullscreen) {
+            window.open(url, '_blank', 'noopener');
+            return;
+        }
+
+        // Focus lets the games react to the keyboard straight away
+        demo.requestFullscreen().then(() => demo.focus()).catch(() => window.open(url, '_blank', 'noopener'));
+    }
+
     private showProject(params: Params, projects: Project[] | null): void {
         const inCategory = (project: Project) => project.type === params['category'];
         const project = projects?.find(item => inCategory(item) && projectSlug(item) === params['slug'])
