@@ -25,6 +25,8 @@ export class SingleProjectComponent implements OnInit, OnDestroy {
     public project: Project | null = null;
     public related: Project[] = [];
     public guide: ProjectGuide | null = null;
+    /** Whether the description from the admin already has sections, which replace the guide's text. */
+    public hasOwnGuide = false;
     public typeLabel = '';
 
     constructor(
@@ -70,6 +72,7 @@ export class SingleProjectComponent implements OnInit, OnDestroy {
 
         this.project = project;
         this.guide = PROJECT_GUIDES[project._id || ''] || null;
+        this.hasOwnGuide = /<h[2-6][\s>]/i.test(project.description || '');
         this.typeLabel = projectTypeLabel(project.type);
         this.related = projects
             .filter(item => inCategory(item) && item._id !== project._id)
