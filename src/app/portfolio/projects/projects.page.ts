@@ -6,7 +6,6 @@ import { SeoService } from 'src/app/core/services/seo.service';
 import { Project } from 'src/app/shared/models/project.model';
 import { projectTypeIntro, projectTypeSeo } from 'src/app/shared/data/project-types';
 import { PROJECTS_SEO } from 'src/app/shared/data/seo';
-import { withDescription } from 'src/app/shared/utils/project';
 
 const ALL_PROJECTS = {
     heading: 'Web development projects',
@@ -49,7 +48,7 @@ export class ProjectsPage implements OnInit {
         this.projectsService.getAll()
             .subscribe({
                 next: (projects: Project[]) => {
-                    this.projects = projects.map(withDescription);
+                    this.projects = projects;
                     this.isLoading = false;
                     this.updateSeo();
                 },
