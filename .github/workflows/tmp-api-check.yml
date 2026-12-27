@@ -1,0 +1,18 @@
+name: tmp api check
+on:
+  push:
+    branches: [tmp-api-check]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          cat > a.mjs <<'X'
+          const u='https://api.gamemedium.com/v2/posts/?&author=pmanikas';
+          const B='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36';
+          for (const [n,h] of [['plain',{}],['accept',{accept:'application/json, text/plain, */*'}],['origin',{origin:'https://pantelismanikas.com',referer:'https://pantelismanikas.com/'}],['ua+origin',{'user-agent':B,origin:'https://pantelismanikas.com',referer:'https://pantelismanikas.com/',accept:'application/json'}]]) {
+            try { const r=await fetch(u,{headers:h}); const t=await r.text(); console.log('RES',n,r.status,r.headers.get('server'),r.headers.get('content-type'),t.length,t.slice(0,160).replace(/\s+/g,' ')); }
+            catch(e){ console.log('RES',n,'ERR',e.message,e.cause?.code,e.cause?.message); }
+          }
+          X
+          node a.mjs
