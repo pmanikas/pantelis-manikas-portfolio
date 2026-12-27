@@ -9,10 +9,9 @@
         <div class="services__intro">
             <div class="services__intro__details">
                 <div class="subtitle--m">How I work</div>
-                <h2>Development Process</h2>
+                <h2>My web development process</h2>
                 <p>
-                    Reach your business goals with the most updated web practices. Let’s
-                    start working on your awesome Web App.
+                    Good web apps start with good questions. We work out what your business needs, build it with modern web technology and test it with the people who will use it. No jargon and no surprises along the way.
                 </p>
             </div>
             <div class="services__buttons">
@@ -20,7 +19,7 @@
                     <app-button class="services__button" size="medium" theme="primary">Start a project</app-button>
                 </a>
                 <a href="https://form.typeform.com/to/mmeru3BU">
-                    <app-button class="services__button" size="medium" theme="primary-inverted">Schedule now</app-button>
+                    <app-button class="services__button" size="medium" theme="primary-inverted">Book a 15-min call</app-button>
                 </a>
             </div>
         </div>
@@ -32,20 +31,22 @@
 <section class="projects">
     <div class="container" *ngIf="!areProjectsLoading && projects.length">
         <div class="subtitle--m">Recent Cases</div>
-        <h2>Projects</h2>
+        <h2>Web apps, tools and games I've built</h2>
+        <p>Some were built for clients and some for the fun of it. Most of them run right here in your browser, so go ahead and press the buttons.</p>
         <app-projects [projects]="projects"></app-projects>
         <br />
         <div class="flex-center">
-            <app-button size="large" theme="primary" [link]="['/projects']">Discover more</app-button>
+            <app-button size="large" theme="primary" [link]="['/projects']">See all projects</app-button>
         </div>
     </div>
     <app-loader *ngIf="areProjectsLoading"></app-loader>
 </section>
 <hr />
-<section clall="home__blog">
+<section class="home__blog">
     <div class="container" *ngIf="!areArticlesLoading && articles.length">
         <div class="subtitle--m">Retroing is life</div>
         <h2>My Nerdy Blog</h2>
+        <p>Code pays for the consoles. Here's what I've been writing about video games, old hardware and the business behind them.</p>
         <app-articles [articles]="articles"></app-articles>
         <br />
         <div class="flex-center">
@@ -58,11 +59,9 @@
 <section class="subscribtion">
     <div class="container">
         <div class="subtitle--m">Stay Updated</div>
-        <h2>Discover how I work</h2>
+        <h2>See how the work gets done</h2>
         <p>
-            Get behind the scenes and have a look at my dev process. Sign up to stay
-            informed about the latest case studies and get unlimited access to my dev
-            resources.
+            Get a look behind the scenes of my web development projects. Subscribe for new case studies and unlimited access to my dev resources.
         </p>
         <app-email-subscription></app-email-subscription>
     </div>

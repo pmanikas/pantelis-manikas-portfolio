@@ -1,22 +1,22 @@
 [
   {
-    "title": "Meet the Client",
+    "title": "Meet the client",
     "subtitle": "Ask first.",
-    "description": "Although I'm the one that's going to build your app or website, you are the real rock star. That's why we should focus on you and your needs. Understanding what the client requires and making the client understand the process in simple words is half of the work."
+    "description": "I may be the one building your website or web app, but you know your business best. So we start with your customers, your goals and what's getting in the way. I explain every step in plain words, so you always know what you're paying for."
   },
   {
     "title": "Strategy",
     "subtitle": "Scouting.",
-    "description": "Before jumping into development I always make sure that we’re asking the right questions and trying to accomplish the right challenges. This stage includes market research, competitive analysis, consulting and exploring possible solutions."
+    "description": "Before I write any code, I look at your market, your competitors and the possible solutions. Finding out early that an idea needs work costs far less than finding out after launch."
   },
   {
     "title": "Development",
-    "subtitle": "Problem solving",
-    "description": "During the transition from designs into the development I make sure that I've planned to apply the best possible coding patterns for a stable result. At the end of this phase you’ll have a bit and pixel perfect app."
+    "subtitle": "Problem solving.",
+    "description": "This is where the designs become a working product. I plan the architecture first and use proven coding patterns, so your web app is fast, stable and easy to extend. And yes, pixel perfect."
   },
   {
     "title": "Quality assurance",
     "subtitle": "Transparent process.",
-    "description": "Complete overview of my design process through regular meetings. After the initial design versions I’m happy to do user testing with your customers to ensure the best possible solutions for their needs."
+    "description": "You follow the progress in regular meetings, not in a big reveal at the end. I'm also happy to test early versions with your customers, because they notice what we miss."
   }
 ]

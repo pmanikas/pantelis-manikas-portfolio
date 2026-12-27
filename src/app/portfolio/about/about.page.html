@@ -4,16 +4,25 @@
       <div class="text--center">
         <div class="subtitle--m">Nice to meet you</div>
         <h1>Hi there, I'm Pantelis Manikas</h1>
-        <p>I work as a Front End Developer and software/IT consultant, creating solutions to help you grow your business.</p>
+        <p>I'm a front end developer and software consultant from Greece. I also have a business background, so I care about what your web app earns as much as how it's built.</p>
       </div>
     </div>
     <div class="text--content">
       <div class="subtitle--m">Current Status</div>
       <h2>What do I do now?</h2>
-      <p class="hero__description" [innerHtml]="about"></p>
-      <p>Additionally I'm a proud father of an awesome doggo. His name is Kyuubi. Warning! If you're sensitive or alergic to cuteness please don't <strong>click</strong> at the image below.</p>
+      <p>Three roles, one job: building software that people enjoy using and businesses can rely on.</p>
+      <div *ngFor="let role of roles" class="about__role">
+        <h3>{{ role.title }} at <a [href]="role.url" target="_blank" rel="noopener" class="accent">{{ role.company }}</a></h3>
+        <p>{{ role.description }}</p>
+      </div>
+    </div>
+    <div class="text--content">
+      <div class="subtitle--m">Off the clock</div>
+      <h2>Retro games and one very good boy</h2>
+      <p>When I'm not working, I collect retro consoles, <a [routerLink]="['/blog']">write about video games</a> and <a [routerLink]="['/projects', 'videogames']">rebuild the classics</a> for the browser.</p>
+      <p>I'm also the proud father of an awesome doggo called Kyuubi. Warning! If you're sensitive or allergic to cuteness, please don't <strong>click</strong> the image below.</p>
       <div (click)="isVisible = true" class="about-image-container">
-        <app-image-resource [class.is-visible]="isVisible" class="about-image" src="/assets/images/kyuubi-male-half-breed-cute-maltese-puppy.jpg" alt="Kyuubi Doggo" [width]="'600'" [height]="'800'"></app-image-resource>
+        <app-image-resource [class.is-visible]="isVisible" class="about-image" src="/assets/images/kyuubi-male-half-breed-cute-maltese-puppy.jpg" alt="Kyuubi, a Maltese mix puppy" [width]="'600'" [height]="'800'"></app-image-resource>
       </div>
     </div>
   </div>

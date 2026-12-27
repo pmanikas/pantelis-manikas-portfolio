@@ -2,10 +2,10 @@
   <div class="container">
     <div class="text--center text--content">
       <div class="subtitle--m">
-        Development Resources
+        Made to be used
       </div>
-      <h1>Projects</h1>
-    <p>A selection of my projects, created with care and dedication.</p>
+      <h1>Web development projects</h1>
+    <p>Streaming apps, websites, handy browser tools and a few arcade classics. Pick one and try it out, or check the code of my open source work on GitHub.</p>
     </div>
     <div *ngIf="!isLoading && projects.length">
       <app-projects [projects]="projects" [shouldFilterByType]="true" [selectedType]="selectedType" (updateType)="updateType($event)"></app-projects>
@@ -14,7 +14,7 @@
     <div class="flex-center">
         <a href="https://github.com/pmanikas" target="_blank" class="text--center projects__button">
           <app-button theme="black" size="large">
-            Visit my Github &nbsp;
+            Visit my GitHub &nbsp;
             <fa-icon [icon]="faGithub" class="social__icon"></fa-icon>
           </app-button>
         </a>

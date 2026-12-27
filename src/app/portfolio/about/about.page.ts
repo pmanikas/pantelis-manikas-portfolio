@@ -11,7 +11,7 @@ export class AboutPage {
 
     public isVisible = false;
 
-    public about: string = copies.ABOUT;
+    public roles = copies.ROLES;
 
     constructor() { }
 

@@ -10,7 +10,7 @@ export class HeroComponent {
 
   public imageUrl: string = '/assets/images/pantelis-manikas-black-and-white.webp';
 
-  public about: string = copies.ABOUT;
+  public about: string = copies.HERO;
 
   constructor() { }
 
