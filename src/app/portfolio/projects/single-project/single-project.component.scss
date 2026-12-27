@@ -41,9 +41,9 @@
         gap: $s-s;
         padding: $s-xs $s-s;
         font-size: 0.7rem;
-        color: $c-primary;
+        color: $c-primary-text;
         background: transparent;
-        border: 1px solid $c-primary;
+        border: 1px solid $c-primary-text;
         border-radius: var(--base-border-radius);
     }
 }
@@ -53,7 +53,7 @@
     flex-direction: column;
     margin: 0;
     padding: $s-m 0 0;
-    background: $c-white;
+    background: $c-background;
 
     .demo__bar {
         padding: 0 $s-l;
@@ -116,7 +116,7 @@
     margin-top: $s-l;
     padding: $s-xl $s-l;
     border-radius: 8px;
-    background: $c-desert-storm;
+    background: $c-surface;
 
     app-image-resource {
         width: 640px;

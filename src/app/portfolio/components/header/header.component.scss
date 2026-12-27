@@ -9,13 +9,23 @@
   display: flex;
   align-items: center;
   height: $s-header-height;
-  background: $c-white;
-  border-bottom: 1px solid transparentize($c-black, 0.95);
+  background: $c-background;
+  border-bottom: 1px solid $c-border;
 
   &__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
+  }
+
+  // On small screens the menu button stays in the corner
+  &__nav {
+    order: 1;
+  }
+
+  &__theme {
+    margin-left: auto;
+    margin-right: $s-l;
   }
 
   &__contact__button {
@@ -24,6 +34,15 @@
 }
 
 @include desktop {
+  .header__nav {
+    order: 0;
+    margin: 0 auto;
+  }
+
+  .header__theme {
+    margin-left: 0;
+  }
+
   .header__contact__button {
     display: block;
   }

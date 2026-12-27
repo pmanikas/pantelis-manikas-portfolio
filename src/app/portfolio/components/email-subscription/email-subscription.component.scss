@@ -26,7 +26,7 @@
 
     &__label {
         font-size: 0.5rem;
-        color: $c-primary;
+        color: $c-primary-text;
     }
 
     &__input {
@@ -35,7 +35,8 @@
         background: transparent;
         border: none;
         &::placeholder {
-            opacity: 0.5;
+            color: $c-muted-text;
+            opacity: 1;
         }
     }
     &__button {
@@ -88,7 +89,7 @@
         flex-direction: column;
         align-items: center;
         p {
-            color: $c-primary;
+            color: $c-primary-text;
         }
     }
 

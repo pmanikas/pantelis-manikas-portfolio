@@ -45,12 +45,12 @@
 
     // THEME
     &.transparent {
-        color: $c-primary;
+        color: $c-primary-text;
     }
 
     &.black {
-        color: $c-white;
-        background: $c-black;
+        color: $c-background;
+        background: $c-text;
     }
 
     &.primary {
@@ -59,7 +59,7 @@
     }
 
     &.primary-inverted {
-        color: $c-primary;
+        color: $c-primary-text;
         background: transparent;
     }
 
@@ -69,7 +69,7 @@
     }
 
     &.secondary-inverted {
-        color: $c-secondary;
+        color: $c-secondary-text;
         background: transparent;
     }
 

@@ -10,7 +10,7 @@
     width: 100%;
     height: calc(100vh - #{$s-header-height});
     padding-left: $s-m;
-    background-color: $c-white;
+    background-color: $c-background;
     visibility: hidden; // keeps the links of a closed menu out of the tab order
     opacity: 0;
     transform: translateY(-100%);
@@ -47,7 +47,7 @@
         display: block;
         width: $s-l;
         height: 2px;
-        background-color: $c-black;
+        background-color: $c-text;
         transition: transform 0.3s ease;
 
         &:first-of-type {

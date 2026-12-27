@@ -43,7 +43,7 @@
 }
 
 .dropdown-content {
-    border: 1px solid transparentize($c-dark, 0.9);
+    border: 1px solid $c-tint;
 }
 
 .dropdown-content::-webkit-scrollbar {
@@ -55,7 +55,7 @@
 }
 
 .dropdown-content::-webkit-scrollbar-thumb {
-    background-color: transparentize($c-dark, 0.8);
+    background-color: $c-muted-text;
     border-radius: var(--base-border-radius);
     border: 2px solid transparent;
     background-clip: padding-box;

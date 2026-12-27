@@ -8,8 +8,8 @@
   z-index: $z-page; // under the header, so that the phone menu covers it
   max-width: 480px;
   padding: $s-l;
-  background: $c-white;
-  border: 1px solid transparentize($c-black, 0.85);
+  background: $c-background;
+  border: 1px solid $c-border;
   border-radius: var(--base-border-radius);
   box-shadow: var(--base-shadow-highlight);
 

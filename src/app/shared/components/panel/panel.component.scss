@@ -8,9 +8,9 @@
 
     // THEMES
     &.transparent {
-        color: $c-dark;
+        color: $c-text;
         background-color: transparent;
-        border: 1px solid $c-black;
+        border: 1px solid $c-text;
     }
 
     &.primary {
@@ -39,7 +39,7 @@
     }
 
     &.light {
-        background: $c-light;
-        color: $c-dark;
+        background: $c-surface;
+        color: $c-text;
     }
 }

@@ -1,0 +1,57 @@
+@use './../abstracts' as *;
+
+// Every text color has a contrast of at least 4.5 on the background and the surface
+@mixin light-mode {
+  color-scheme: light;
+  --c-background: #{$c-white};
+  --c-surface: #{$c-desert-storm};
+  --c-tint: #{transparentize($c-dark, 0.9)};
+  --c-border: #{transparentize($c-black, 0.95)};
+  --c-text: #{$c-black};
+  --c-faded-text: #{transparentize($c-black, 0.2)};
+  --c-muted-text: #{transparentize($c-black, 0.3)};
+  --c-primary-text: #{$c-primary};
+  --c-secondary-text: #D91A4A;
+  --base-shadow: 0 1px 2px rgba(28, 35, 139, 0.1), 0 2px 5px rgba(41, 52, 204, 0.2);
+  --base-shadow-highlight: 0 2px 6px rgba(0, 0, 0, 0.05), 0 7px 14px rgba(28, 35, 139, 0.15);
+}
+
+// Shadows barely show on a dark background, so they come with a thin outline
+@mixin dark-mode {
+  color-scheme: dark;
+  --c-background: #{$c-shark-black};
+  --c-surface: #2b2b35;
+  --c-tint: #{transparentize($c-white, 0.9)};
+  --c-border: #{transparentize($c-white, 0.9)};
+  --c-text: #{$c-desert-storm};
+  --c-faded-text: #{transparentize($c-white, 0.2)};
+  --c-muted-text: #{transparentize($c-white, 0.3)};
+  --c-primary-text: #98A0FF;
+  --c-secondary-text: #FF7A9A;
+  --base-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 2px 5px rgba(0, 0, 0, 0.4);
+  --base-shadow-highlight: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 7px 14px rgba(0, 0, 0, 0.5);
+}
+
+// Follows the operating system, unless the visitor chose a mode.
+// The choice is on <html data-theme>, set by index.html before the first paint and by ThemeService.
+// The build only inlines rules that match <html> without that attribute, and loads the rest late.
+// So write these with :not(). A [data-theme='dark'] rule would flash the light colors on every load.
+:root {
+  @include light-mode;
+}
+
+:root:not([data-theme='light']) {
+  @include dark-mode;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    @include light-mode;
+  }
+}
+
+// For parts that stay light in both modes, like the admin
+.always-light {
+  @include light-mode;
+  color: $c-text;
+}

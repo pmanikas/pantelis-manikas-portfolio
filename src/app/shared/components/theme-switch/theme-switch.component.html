@@ -1,0 +1,8 @@
+<fieldset class="switch">
+  <legend class="visually-hidden">Color theme</legend>
+  <label *ngFor="let option of options" class="option" [ngClass]="'option--' + option.theme" [title]="option.label">
+    <input type="radio" name="theme" class="visually-hidden" [value]="option.theme" [checked]="selected() === option.theme" (change)="select(option.theme)">
+    <fa-icon [icon]="option.icon" aria-hidden="true"></fa-icon>
+    <span class="visually-hidden">{{ option.label }}</span>
+  </label>
+</fieldset>

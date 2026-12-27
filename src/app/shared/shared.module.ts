@@ -16,6 +16,7 @@ import { ClickOutsideDirective } from './directives/click-outside.directive';
 import { TrackClickDirective } from './directives/track-click.directive';
 import { AvatarComponent } from './components/avatar/avatar.component';
 import { PanelComponent } from './components/panel/panel.component';
+import { ThemeSwitchComponent } from './components/theme-switch/theme-switch.component';
 import { SafePipe } from './pipes/safe.pipe';
 
 @NgModule({
@@ -39,6 +40,7 @@ import { SafePipe } from './pipes/safe.pipe';
     DropdownComponent,
     AvatarComponent,
     PanelComponent,
+    ThemeSwitchComponent,
     SafePipe
   ],
   exports: [
@@ -56,6 +58,7 @@ import { SafePipe } from './pipes/safe.pipe';
     DropdownComponent,
     AvatarComponent,
     PanelComponent,
+    ThemeSwitchComponent,
     SafePipe
   ]
 })

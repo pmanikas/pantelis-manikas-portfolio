@@ -1,0 +1,39 @@
+@use './../../../../styles/abstracts' as *;
+
+.switch {
+  display: flex;
+  margin: 0;
+  padding: 2px;
+  background: $c-tint;
+  border: none;
+  border-radius: var(--base-border-radius);
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 24px;
+  font-size: 0.7rem;
+  color: $c-muted-text;
+  border-radius: 4px;
+  cursor: pointer;
+
+  &:hover {
+    color: $c-text;
+  }
+
+  &:focus-within:has(:focus-visible) {
+    outline: 2px solid $c-primary-text;
+  }
+}
+
+// Follows <html data-theme> instead of the input, to be right before the app starts
+:host-context(:root:not([data-theme])) .option--system,
+:host-context([data-theme='light']) .option--light,
+:host-context([data-theme='dark']) .option--dark {
+  color: $c-primary-text;
+  background: $c-background;
+}

@@ -24,7 +24,7 @@
     list-style: disc;
 
     a {
-      color: $c-primary;
+      color: $c-primary-text;
     }
   }
 
@@ -35,8 +35,8 @@
 
 .privacy__settings {
   padding: $s-m $s-l;
-  color: $c-primary;
+  color: $c-primary-text;
   background: transparent;
-  border: 1px solid $c-primary;
+  border: 1px solid $c-primary-text;
   border-radius: var(--base-border-radius);
 }

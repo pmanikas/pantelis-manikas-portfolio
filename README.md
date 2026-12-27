@@ -5,6 +5,7 @@ Welcome to my personal portfolio project, built with Angular. This app showcases
 ## Table of Contents
 - [Features](#features)
 - [Technologies Used](#technologies-used)
+- [Light and dark mode](#light-and-dark-mode)
 - [Prerendering and SEO](#prerendering-and-seo)
 - [Analytics and consent](#analytics-and-consent)
 - [Deployment](#deployment)
@@ -26,6 +27,10 @@ Welcome to my personal portfolio project, built with Angular. This app showcases
 - **Deployment**: GitHub Actions and GitHub Pages
 - **Version Control**: Git
 - **CI/CD**: Automated pipelines configured with GitHub Actions
+
+## Light and dark mode
+
+Pages follow the operating system, unless the visitor picks light or dark in the header. The colors of both modes are in `src/styles/base/_modes.scss`. In component styles, use the variables under "Elements" in `src/styles/abstracts/_colors.scss` (such as `$c-text` and `$c-background`) for anything that changes between them. The admin is always light.
 
 ## Prerendering and SEO
 `npm run build` renders every public page to static HTML, so search engines and link previews get full content:

@@ -32,9 +32,16 @@ $c-danger: $c-tamarillo-red;
 $c-warning: $c-peel-orange;
 $c-info: $c-endeavour-blue;
 
-// Elements
-$c-faded-text: transparentize($c-black, 0.2);
-$c-secondary-text: #D91A4A; // the secondary color, dark enough to read on white
+// Elements - these change between light and dark mode (see base/_modes.scss)
+$c-background: var(--c-background);
+$c-surface: var(--c-surface);
+$c-tint: var(--c-tint);
+$c-border: var(--c-border);
+$c-text: var(--c-text);
+$c-faded-text: var(--c-faded-text);
+$c-muted-text: var(--c-muted-text);
+$c-primary-text: var(--c-primary-text);
+$c-secondary-text: var(--c-secondary-text);
 
 // Gradients
 $c-gradient: linear-gradient(90deg, $c-primary, $c-secondary);

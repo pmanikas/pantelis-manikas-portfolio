@@ -9,7 +9,7 @@
   &__item__excerpt {
     margin-bottom: 0;
     font-size: 0.8rem;
-    color: transparentize($c-black, 0.4);
+    color: $c-muted-text;
   }
   &__item__image__container {
     position: relative;

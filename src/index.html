@@ -3,6 +3,13 @@
 
 <head>
     <meta charset="utf-8" />
+    <!-- Applies the visitor's light or dark choice before the first paint (see ThemeService) -->
+    <script>
+        try {
+            var theme = JSON.parse(localStorage.getItem('PM-theme'));
+            if (theme === 'light' || theme === 'dark') document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+    </script>
     <title>Pantelis Manikas | Software Consultant &amp; Front End Developer</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
