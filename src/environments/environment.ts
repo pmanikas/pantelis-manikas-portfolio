@@ -6,6 +6,7 @@ interface Environment {
   production: boolean;
   API_ROOT?: string;
   BLOG_API_BASE_URL?: string;
+  GA_MEASUREMENT_ID?: string;
 }
 
 export const environment: Environment = {

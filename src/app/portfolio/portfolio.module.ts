@@ -21,6 +21,8 @@ import { SocialMediaComponent } from './components/social-media/social-media.com
 import { EmailSubscriptionComponent } from './components/email-subscription/email-subscription.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NotFoundPage } from './not-found/not-found.page';
+import { ConsentBannerComponent } from './components/consent-banner/consent-banner.component';
+import { PrivacyPage } from './privacy/privacy.page';
 import { HeroComponent } from './components/hero/hero.component';
 import { SingleProjectComponent } from './projects/single-project/single-project.component';
 
@@ -51,7 +53,9 @@ import { SingleProjectComponent } from './projects/single-project/single-project
     SocialMediaComponent,
     EmailSubscriptionComponent,
     HeroComponent,
-    NotFoundPage
+    NotFoundPage,
+    ConsentBannerComponent,
+    PrivacyPage
   ],
 })
 export class PortfolioModule { }

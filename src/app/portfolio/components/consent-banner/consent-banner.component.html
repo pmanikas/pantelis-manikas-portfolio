@@ -1,0 +1,15 @@
+<section *ngIf="isOpen()" #banner class="consent" aria-labelledby="consent-title" tabindex="-1">
+  <div class="consent__text">
+    <h2 id="consent-title" class="consent__title">Can I count your visit?</h2>
+    <p class="consent__details">
+      I'd like to use Google Analytics cookies to see which pages people read. They stay off unless you accept. You can change your mind any time under "Cookie settings" at the bottom of the page. <a [routerLink]="['/privacy']">Privacy policy</a>
+    </p>
+    <p *ngIf="isGranted() !== null" class="consent__details">
+      Your current choice: <strong>{{ isGranted() ? 'accepted' : 'rejected' }}</strong>.
+    </p>
+  </div>
+  <div class="consent__buttons">
+    <button type="button" class="consent__button" (click)="choose(false)">Reject</button>
+    <button type="button" class="consent__button" (click)="choose(true)">Accept</button>
+  </div>
+</section>

@@ -70,6 +70,12 @@ export const PROJECTS_SEO: SeoData = {
   path: '/projects',
 };
 
+export const PRIVACY_SEO: SeoData = {
+  title: `Privacy Policy | ${SITE_NAME}`,
+  description: 'What pantelismanikas.com collects, why, who receives it, and how to change your cookie choice or have your data deleted.',
+  path: '/privacy',
+};
+
 export const NOT_FOUND_SEO: SeoData = {
   title: `Page not found | ${SITE_NAME}`,
   description: 'This page does not exist.',

@@ -14,6 +14,9 @@
         <button class="email__sub__button" [disabled]="isSending" type="submit">{{ isSending ? 'Sending' : 'Subscribe'}}
             <fa-icon *ngIf="isSending" [icon]="faSpinner" class="spin"></fa-icon></button>
     </form>
+    <p *ngIf="!success && !error" class="email__sub__privacy">
+        Unsubscribe any time. See the <a [routerLink]="['/privacy']">privacy policy</a>.
+    </p>
     <div *ngIf="success" class="email__sub__success" role="alert">
         <p>Thank you for subscribing!</p>
     </div>

@@ -6,8 +6,9 @@ import { ContactPage } from './contact/contact.page';
 import { HomePage } from './home/home.page';
 import { ProjectsPage } from './projects/projects.page';
 import { PortfolioComponent } from './portfolio.component';
+import { PrivacyPage } from './privacy/privacy.page';
 import { NotFoundPage } from './not-found/not-found.page';
-import { ABOUT_SEO, BLOG_SEO, CONTACT_SEO, HOME_SEO, NOT_FOUND_SEO } from 'src/app/shared/data/seo';
+import { ABOUT_SEO, BLOG_SEO, CONTACT_SEO, HOME_SEO, NOT_FOUND_SEO, PRIVACY_SEO } from 'src/app/shared/data/seo';
 import { SingleProjectComponent } from './projects/single-project/single-project.component';
 
 const routes: Routes = [
@@ -46,6 +47,11 @@ const routes: Routes = [
         path: 'contact',
         component: ContactPage,
         data: { seo: CONTACT_SEO }
+      },
+      {
+        path: 'privacy',
+        component: PrivacyPage,
+        data: { seo: PRIVACY_SEO }
       },
       {
         path: '**',

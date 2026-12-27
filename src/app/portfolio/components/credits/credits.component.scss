@@ -4,4 +4,22 @@
   font-size: 0.75rem;
   margin-bottom: 0;
   color: transparentize($c-white, 0.5);
+
+  &__legal {
+    display: flex;
+    justify-content: center;
+    gap: $s-l;
+    margin-top: $s-s;
+  }
+
+  &__button {
+    padding: 0;
+    color: $c-primary-faded;
+    background: transparent;
+    border: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
 }

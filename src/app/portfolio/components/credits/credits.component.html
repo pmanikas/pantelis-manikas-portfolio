@@ -1,3 +1,7 @@
 <p class="credits">
   © {{ currentYear }} All rights reserved. - <strong><a [routerLink]="['/']">Coded by Pantelis Manikas</a></strong>
 </p>
+<p class="credits credits__legal">
+  <a [routerLink]="['/privacy']">Privacy policy</a>
+  <button *ngIf="hasAnalytics" type="button" class="credits__button" (click)="openCookieSettings()">Cookie settings</button>
+</p>

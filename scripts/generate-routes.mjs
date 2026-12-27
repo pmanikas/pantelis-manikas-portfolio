@@ -32,6 +32,7 @@ const pages = [
   })),
   { path: '/blog' },
   { path: '/contact' },
+  { path: '/privacy' },
 ];
 
 const paths = pages.map(({ path }) => path);

@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ConsentService } from 'src/app/core/services/consent.service';
 
 @Component({
   selector: 'app-credits',
@@ -9,5 +10,11 @@ export class CreditsComponent {
 
   public currentYear: number = new Date().getFullYear();
 
-  constructor() { }
+  public hasAnalytics: boolean = this.consentService.isNeeded;
+
+  constructor(private consentService: ConsentService) { }
+
+  public openCookieSettings(): void {
+    this.consentService.openSettings();
+  }
 }

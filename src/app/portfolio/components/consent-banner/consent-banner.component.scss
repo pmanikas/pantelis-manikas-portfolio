@@ -1,0 +1,45 @@
+@use './../../../../styles/abstracts' as *;
+
+.consent {
+  position: fixed;
+  right: $s-m;
+  bottom: $s-m;
+  left: $s-m;
+  z-index: $z-page; // under the header, so that the phone menu covers it
+  max-width: 480px;
+  padding: $s-l;
+  background: $c-white;
+  border: 1px solid transparentize($c-black, 0.85);
+  border-radius: var(--base-border-radius);
+  box-shadow: var(--base-shadow-highlight);
+
+  &__title {
+    margin-bottom: $s-s;
+    font-size: 0.9rem;
+  }
+
+  &__details {
+    margin-bottom: $s-m;
+    font-size: 0.7rem;
+
+    a {
+      text-decoration: underline;
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    gap: $s-m;
+  }
+
+  // Both look the same on purpose: rejecting must be as easy as accepting
+  &__button {
+    flex: 1;
+    padding: $s-m;
+    font-size: 0.7rem;
+    color: $c-white;
+    background: $c-primary;
+    border: none;
+    border-radius: var(--base-border-radius);
+  }
+}

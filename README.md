@@ -6,6 +6,7 @@ Welcome to my personal portfolio project, built with Angular. This app showcases
 - [Features](#features)
 - [Technologies Used](#technologies-used)
 - [Prerendering and SEO](#prerendering-and-seo)
+- [Analytics and consent](#analytics-and-consent)
 - [Deployment](#deployment)
 - [Development Workflow](#development-workflow)
 - [Instructions](#instructions)
@@ -42,6 +43,14 @@ Project addresses come from the project's title, so renaming a project in the ad
 Instructions and common questions for the free tools are in `project-guides.ts`, and the heading and intro of each category are in `project-types.ts`.
 
 Blog articles belong to gamemedium.com, so they are not in the static pages. They load in the browser.
+
+## Analytics and consent
+Google Analytics needs the visitor's consent, so nothing is requested from Google Analytics until they press **Accept** in the banner. The choice is asked again after 6 months, and can be changed with **Cookie settings** in the footer.
+
+- The measurement ID is `GA_MEASUREMENT_ID` in `src/environments/environment.prod.ts`. While it is empty, there is no tracking and no banner.
+- Page views come from Google's enhanced measurement, so keep "Page changes based on browser history events" on in the data stream's settings.
+- Add `appTrackClick="event_name"` to a link to count its clicks. `start_project_click` and `book_call_click` exist already.
+- When you add a service that receives visitor data, update the privacy policy in `src/app/portfolio/privacy/privacy.page.html`.
 
 ## Deployment
 This project leverages GitHub Actions to automate the deployment process, ensuring that updates are seamlessly pushed to production.

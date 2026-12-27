@@ -13,6 +13,7 @@ import { SeparatorComponent } from './components/separator/separator.component';
 import { IconComponent } from './components/icon/icon.component';
 import { DropdownComponent } from './components/dropdown/dropdown.component';
 import { ClickOutsideDirective } from './directives/click-outside.directive';
+import { TrackClickDirective } from './directives/track-click.directive';
 import { AvatarComponent } from './components/avatar/avatar.component';
 import { PanelComponent } from './components/panel/panel.component';
 import { SafePipe } from './pipes/safe.pipe';
@@ -26,6 +27,7 @@ import { SafePipe } from './pipes/safe.pipe';
   declarations: [
     DeferLoadDirective,
     ClickOutsideDirective,
+    TrackClickDirective,
     ButtonComponent,
     AnimationToggleComponent,
     ImageResourceComponent,
@@ -42,6 +44,7 @@ import { SafePipe } from './pipes/safe.pipe';
   exports: [
     DeferLoadDirective,
     ClickOutsideDirective,
+    TrackClickDirective,
     ButtonComponent,
     AnimationToggleComponent,
     ImageResourceComponent,

@@ -1,0 +1,42 @@
+@use './../../../styles/abstracts' as *;
+
+.privacy {
+  h2 {
+    margin: $s-xxl 0 $s-l;
+    font-size: 1.5rem;
+  }
+
+  p,
+  li {
+    font-size: 0.9rem;
+  }
+
+  p {
+    margin-bottom: $s-l;
+  }
+
+  ul {
+    margin: 0 0 $s-l $s-l;
+  }
+
+  li {
+    margin-bottom: $s-m;
+    list-style: disc;
+
+    a {
+      color: $c-primary;
+    }
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}
+
+.privacy__settings {
+  padding: $s-m $s-l;
+  color: $c-primary;
+  background: transparent;
+  border: 1px solid $c-primary;
+  border-radius: var(--base-border-radius);
+}
